@@ -1,0 +1,291 @@
+{% import '_includes/forms' as forms %}
+
+<p>Home Cleaning Quote Desk builds priced cleaning <strong>estimate enquiries</strong> only — it takes no
+payment and makes no booking. Your business confirms the final price after checking the home.
+No visitor data is stored.</p>
+
+{{ forms.textField({
+    label: 'Business name',
+    instructions: 'Shown on the widget and in the enquiry.',
+    name: 'businessName',
+    value: settings.businessName,
+    errors: settings.getErrors('businessName'),
+}) }}
+
+{{ forms.textField({
+    label: 'Currency symbol',
+    name: 'currencySymbol',
+    value: settings.currencySymbol,
+    size: 5,
+    errors: settings.getErrors('currencySymbol'),
+}) }}
+
+{{ forms.textField({
+    label: 'Currency code',
+    instructions: 'ISO 4217 code, e.g. USD, GBP, EUR.',
+    name: 'currencyCode',
+    value: settings.currencyCode,
+    size: 5,
+    errors: settings.getErrors('currencyCode'),
+}) }}
+
+{{ forms.textField({
+    label: 'WhatsApp number',
+    instructions: 'Optional. International format, e.g. +44 7700 900123. Leave blank to hide the WhatsApp button.',
+    name: 'whatsappNumber',
+    value: settings.whatsappNumber,
+    errors: settings.getErrors('whatsappNumber'),
+}) }}
+
+{{ forms.textField({
+    label: 'Enquiry email',
+    instructions: 'Optional. Estimate enquiries are addressed here. Leave blank to hide the email button.',
+    name: 'enquiryEmail',
+    value: settings.enquiryEmail,
+    errors: settings.getErrors('enquiryEmail'),
+}) }}
+
+{{ forms.textField({
+    label: 'Lead time (days)',
+    instructions: 'Minimum notice before the preferred date. Dates inside it are flagged in the enquiry, not silently accepted. 0 = same-day allowed.',
+    name: 'leadTimeDays',
+    value: settings.leadTimeDays,
+    size: 5,
+    errors: settings.getErrors('leadTimeDays'),
+}) }}
+
+{{ forms.textField({
+    label: 'Estimate validity (days)',
+    instructions: 'How long the estimate is stated as valid for.',
+    name: 'quoteValidityDays',
+    value: settings.quoteValidityDays,
+    size: 5,
+    errors: settings.getErrors('quoteValidityDays'),
+}) }}
+
+{{ forms.textField({
+    label: 'Base price',
+    instructions: 'Starting price before bedrooms/bathrooms are added.',
+    name: 'basePrice',
+    value: settings.basePrice,
+    size: 8,
+    errors: settings.getErrors('basePrice'),
+}) }}
+
+{{ forms.textField({
+    label: 'Price per bedroom',
+    name: 'pricePerBedroom',
+    value: settings.pricePerBedroom,
+    size: 8,
+    errors: settings.getErrors('pricePerBedroom'),
+}) }}
+
+{{ forms.textField({
+    label: 'Price per bathroom',
+    instructions: 'A half-bathroom counts as 0.5.',
+    name: 'pricePerBathroom',
+    value: settings.pricePerBathroom,
+    size: 8,
+    errors: settings.getErrors('pricePerBathroom'),
+}) }}
+
+{{ forms.textField({
+    label: 'Included sqft',
+    instructions: 'Floor area included before the per-sqft rate applies.',
+    name: 'includedSqft',
+    value: settings.includedSqft,
+    size: 8,
+    errors: settings.getErrors('includedSqft'),
+}) }}
+
+{{ forms.textField({
+    label: 'Price per sqft over included',
+    instructions: '0 = floor area does not affect the price. Example: 0.05.',
+    name: 'pricePerSqftOver',
+    value: settings.pricePerSqftOver,
+    size: 8,
+    errors: settings.getErrors('pricePerSqftOver'),
+}) }}
+
+{{ forms.textField({
+    label: 'Minimum charge',
+    instructions: 'No visit is estimated below this. Rounding never drops a visit below it.',
+    name: 'minimumCharge',
+    value: settings.minimumCharge,
+    size: 8,
+    errors: settings.getErrors('minimumCharge'),
+}) }}
+
+{{ forms.textField({
+    label: 'Round visit totals to',
+    instructions: '0 = exact cents, 1 = nearest whole unit, 5 = nearest 5. Applied once per visit, before tax.',
+    name: 'roundTo',
+    value: settings.roundTo,
+    size: 8,
+    errors: settings.getErrors('roundTo'),
+}) }}
+
+{{ forms.textField({
+    label: 'First-visit multiplier',
+    instructions: 'Reset-clean multiplier on the first visit of a recurring plan, e.g. 1.4.',
+    name: 'firstVisitMultiplier',
+    value: settings.firstVisitMultiplier,
+    size: 8,
+    errors: settings.getErrors('firstVisitMultiplier'),
+}) }}
+
+{{ forms.textField({
+    label: 'Pet fee',
+    instructions: 'Flat fee when pets are in the home. 0 = off.',
+    name: 'petFee',
+    value: settings.petFee,
+    size: 8,
+    errors: settings.getErrors('petFee'),
+}) }}
+
+{{ forms.textField({
+    label: 'Fee per extra pet',
+    instructions: 'Added for each pet after the first. 0 = off.',
+    name: 'petCountFee',
+    value: settings.petCountFee,
+    size: 8,
+    errors: settings.getErrors('petCountFee'),
+}) }}
+
+{{ forms.textField({
+    label: 'Free travel miles',
+    name: 'freeMiles',
+    value: settings.freeMiles,
+    size: 8,
+    errors: settings.getErrors('freeMiles'),
+}) }}
+
+{{ forms.textField({
+    label: 'Price per mile beyond free miles',
+    name: 'pricePerMile',
+    value: settings.pricePerMile,
+    size: 8,
+    errors: settings.getErrors('pricePerMile'),
+}) }}
+
+{{ forms.textField({
+    label: 'Maximum miles',
+    instructions: 'Beyond this the widget shows a contact-us state with no estimate. 0 = no limit.',
+    name: 'maxMiles',
+    value: settings.maxMiles,
+    size: 8,
+    errors: settings.getErrors('maxMiles'),
+}) }}
+
+{{ forms.textField({
+    label: 'Parking fee',
+    instructions: 'Charged when the visitor selects paid parking or no parking available.',
+    name: 'parkingFee',
+    value: settings.parkingFee,
+    size: 8,
+    errors: settings.getErrors('parkingFee'),
+}) }}
+
+{{ forms.textField({
+    label: 'Weekend surcharge percent',
+    instructions: 'Added when the preferred date is a Saturday or Sunday. 0 = off.',
+    name: 'weekendSurchargePercent',
+    value: settings.weekendSurchargePercent,
+    size: 8,
+    errors: settings.getErrors('weekendSurchargePercent'),
+}) }}
+
+{{ forms.textField({
+    label: 'Deposit percent',
+    instructions: 'Share of the first-visit (or one-time) total shown as the deposit payable to confirm. The plugin itself takes no payment.',
+    name: 'depositPercent',
+    value: settings.depositPercent,
+    size: 8,
+    errors: settings.getErrors('depositPercent'),
+}) }}
+
+{{ forms.textField({
+    label: 'Tax percent',
+    instructions: '0 = prices already include tax / no tax line. When set, tax is shown as its own line and totals are labelled as including it.',
+    name: 'taxPercent',
+    value: settings.taxPercent,
+    size: 8,
+    errors: settings.getErrors('taxPercent'),
+}) }}
+
+{{ forms.lightswitchField({
+    label: 'Apply first-visit multiplier to one-time cleans',
+    instructions: 'Off by default so the headline one-time price stays honest. Never applies to end-of-tenancy/post-construction.',
+    name: 'oneTimeUsesFirstVisitMultiplier',
+    on: settings.oneTimeUsesFirstVisitMultiplier,
+}) }}
+
+{{ forms.lightswitchField({
+    label: 'Condition pricing',
+    instructions: 'Light / Standard / Heavy soiling multipliers from the conditions JSON below.',
+    name: 'conditionEnabled',
+    on: settings.conditionEnabled,
+}) }}
+
+{{ forms.textareaField({
+    label: 'Clean types (JSON)',
+    instructions: 'Each clean type: handle, name, multiplier (0.5-3) and frequencyAllowed. Set frequencyAllowed false for one-time-only cleans such as end-of-tenancy.',
+    name: 'cleanTypesJson',
+    value: settings.cleanTypesJson,
+    rows: 6,
+    errors: settings.getErrors('cleanTypesJson'),
+}) }}
+
+{{ forms.textareaField({
+    label: 'Frequencies (JSON)',
+    instructions: 'Each frequency: handle, name, discountPercent (0-60, applies to the home price only) and recurring true/false.',
+    name: 'frequenciesJson',
+    value: settings.frequenciesJson,
+    rows: 6,
+    errors: settings.getErrors('cleanTypesJson'),
+}) }}
+
+{{ forms.textareaField({
+    label: 'Conditions (JSON)',
+    instructions: 'Each condition: handle, name, multiplier (0.5-3). Used when condition pricing is on.',
+    name: 'conditionsJson',
+    value: settings.conditionsJson,
+    rows: 6,
+    errors: settings.getErrors('cleanTypesJson'),
+}) }}
+
+{{ forms.textareaField({
+    label: 'Extras (JSON)',
+    instructions: 'Each extra: handle, name, price (negative allowed, e.g. client supplies products), perUnit, maxQty, recurring (false = first visit only) and optional cleanTypes list restricting it to those clean types.',
+    name: 'extrasJson',
+    value: settings.extrasJson,
+    rows: 6,
+    errors: settings.getErrors('cleanTypesJson'),
+}) }}
+
+{{ forms.textareaField({
+    label: 'Blackout dates (JSON)',
+    instructions: 'Closed dates, e.g. ["2026-12-25","2026-12-26"]. A preferred date on one is flagged in the enquiry.',
+    name: 'blackoutDatesJson',
+    value: settings.blackoutDatesJson,
+    rows: 6,
+    errors: settings.getErrors('cleanTypesJson'),
+}) }}
+
+{{ forms.textareaField({
+    label: 'Estimate disclaimer wording',
+    instructions: 'Shown at the end of every enquiry. {businessName} is replaced with your business name.',
+    name: 'disclaimerText',
+    value: settings.disclaimerText,
+    rows: 6,
+    errors: settings.getErrors('cleanTypesJson'),
+}) }}
+
+{{ forms.textareaField({
+    label: 'Terms wording',
+    instructions: 'Shown under the widget.',
+    name: 'termsText',
+    value: settings.termsText,
+    rows: 6,
+    errors: settings.getErrors('cleanTypesJson'),
+}) }}

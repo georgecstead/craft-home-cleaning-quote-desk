@@ -1,0 +1,157 @@
+<section class="hcqd-widget" data-hcqd-root
+         data-hcqd-config="{{ config|json_encode|e('html_attr') }}">
+    <h2>{{ heading }}</h2>
+    <p>{{ intro }}</p>
+    <p class="hcqd-honest">This form sends an estimate enquiry only — no payment is taken
+        here and no booking is made yet. {{ config.businessName }} confirms the
+        final price after checking the home.</p>
+
+    <form class="hcqd-form" data-hcqd-form novalidate>
+        <fieldset class="hcqd-clean-types">
+            <legend>Type of clean</legend>
+            <div class="hcqd-cards">
+            {% for cleanType in config.cleanTypes %}
+                <label class="hcqd-card" for="{{ idPrefix }}-clean-{{ cleanType.handle }}">
+                    <input id="{{ idPrefix }}-clean-{{ cleanType.handle }}" type="radio"
+                           name="cleanTypeHandle" value="{{ cleanType.handle }}"
+                           {% if loop.first %}checked{% endif %}>
+                    {{ cleanType.name }}
+                    {% if cleanType.frequencyAllowed is defined and not cleanType.frequencyAllowed %}
+                        <span class="hcqd-meta">One-time clean</span>
+                    {% endif %}
+                </label>
+            {% endfor %}
+            </div>
+        </fieldset>
+
+        <div class="hcqd-row">
+            <div>
+                <label for="{{ idPrefix }}-bedrooms">Bedrooms</label>
+                <input id="{{ idPrefix }}-bedrooms" name="bedrooms" type="number"
+                       min="0" max="20" step="1" value="3" inputmode="numeric">
+                <span class="hcqd-meta">0 for a studio.</span>
+            </div>
+            <div>
+                <label for="{{ idPrefix }}-bathrooms">Bathrooms</label>
+                <input id="{{ idPrefix }}-bathrooms" name="bathrooms" type="number"
+                       min="0.5" max="15" step="0.5" value="2" inputmode="decimal">
+                <span class="hcqd-meta">Half-bathrooms count as 0.5.</span>
+            </div>
+            <div>
+                <label for="{{ idPrefix }}-sqft">Floor area, sqft (optional)</label>
+                <input id="{{ idPrefix }}-sqft" name="sqft" type="number"
+                       min="0" max="100000" step="1" value="" inputmode="numeric">
+            </div>
+        </div>
+
+        <fieldset class="hcqd-frequencies">
+            <legend>How often?</legend>
+            <div class="hcqd-cards">
+            {% for frequency in config.frequencies %}
+                <label class="hcqd-card" for="{{ idPrefix }}-freq-{{ frequency.handle }}">
+                    <input id="{{ idPrefix }}-freq-{{ frequency.handle }}" type="radio"
+                           name="frequencyHandle" value="{{ frequency.handle }}"
+                           {% if loop.first %}checked{% endif %}>
+                    {{ frequency.name }}
+                    {% if frequency.discountPercent > 0 %}
+                        <span class="hcqd-badge">Save {{ frequency.discountPercent }}%</span>
+                    {% endif %}
+                </label>
+            {% endfor %}
+            </div>
+            <p class="hcqd-meta">Recurring plans show a first-visit reset price beside the
+                regular per-visit price. End-of-tenancy and post-construction cleans are
+                one-time only.</p>
+        </fieldset>
+
+        {% if config.conditionEnabled and config.conditions %}
+            <label for="{{ idPrefix }}-condition">Condition of the home</label>
+            <select id="{{ idPrefix }}-condition" name="conditionHandle">
+                {% for condition in config.conditions %}
+                    <option value="{{ condition.handle }}"
+                        {% if condition.handle == 'standard' %}selected{% endif %}>
+                        {{ condition.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        {% endif %}
+
+        {% if config.extras %}
+            <fieldset class="hcqd-extras">
+                <legend>Extras (optional)</legend>
+                {% for extra in config.extras %}
+                    <div class="hcqd-extra">
+                        <label class="hcqd-check-label" for="{{ idPrefix }}-extra-{{ extra.handle }}">
+                            <input id="{{ idPrefix }}-extra-{{ extra.handle }}" type="checkbox"
+                                   data-hcqd-extra="{{ extra.handle }}">
+                            {{ extra.name }} —
+                            {% if extra.price < 0 %}-{% endif %}{{ config.currencySymbol }}{{ extra.price|abs|number_format(2) }}
+                            {% if extra.recurring is defined and not extra.recurring %}
+                                <span class="hcqd-meta">First visit only on recurring plans</span>
+                            {% endif %}
+                        </label>
+                        {% if extra.maxQty|default(1) > 1 %}
+                            <label class="hcqd-qty-label" for="{{ idPrefix }}-extra-qty-{{ extra.handle }}">
+                                <span>Qty</span>
+                                <input id="{{ idPrefix }}-extra-qty-{{ extra.handle }}" type="number"
+                                       min="1" max="{{ extra.maxQty }}" step="1" value="1" inputmode="numeric"
+                                       data-hcqd-extra-qty="{{ extra.handle }}"
+                                       aria-label="Quantity of {{ extra.name }}">
+                            </label>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </fieldset>
+        {% endif %}
+
+        <div class="hcqd-row">
+            <div>
+                <label class="hcqd-check-label" for="{{ idPrefix }}-pets">
+                    <input id="{{ idPrefix }}-pets" name="pets" type="checkbox">
+                    Pets in the home
+                </label>
+                <label for="{{ idPrefix }}-pet-count">How many pets?</label>
+                <input id="{{ idPrefix }}-pet-count" name="petCount" type="number"
+                       min="1" max="20" step="1" value="1" inputmode="numeric">
+            </div>
+            <div>
+                <label for="{{ idPrefix }}-distance">Distance from us (miles)</label>
+                <input id="{{ idPrefix }}-distance" name="distanceMiles" type="number"
+                       min="0" max="1000" step="0.1" value="0" inputmode="decimal">
+                {% if config.freeMiles > 0 %}
+                    <span class="hcqd-meta">First {{ config.freeMiles }} miles free.</span>
+                {% endif %}
+            </div>
+            <div>
+                <label for="{{ idPrefix }}-parking">Parking</label>
+                <select id="{{ idPrefix }}-parking" name="parking">
+                    <option value="free">Free on street</option>
+                    <option value="paid">Paid parking</option>
+                    <option value="none-available">No parking available</option>
+                </select>
+            </div>
+        </div>
+
+        <label for="{{ idPrefix }}-date">Preferred date</label>
+        <input id="{{ idPrefix }}-date" name="preferredDate" type="date"
+               value="{{ now|date_modify('+' ~ config.leadTimeDays ~ ' days')|date('Y-m-d') }}">
+
+        <p class="hcqd-errors" data-hcqd-errors aria-live="polite"></p>
+        <p class="hcqd-warnings" data-hcqd-warnings aria-live="polite"></p>
+        <p class="hcqd-summary" data-hcqd-summary aria-live="polite"></p>
+
+        <div class="hcqd-actions">
+            {% if config.whatsappNumber %}
+                <a class="hcqd-button" data-hcqd-whatsapp target="_blank" rel="noopener">Send estimate enquiry on WhatsApp</a>
+            {% endif %}
+            {% if config.enquiryEmail %}
+                <a class="hcqd-button" data-hcqd-email>Send estimate enquiry by email</a>
+            {% endif %}
+            <button type="button" class="hcqd-button" data-hcqd-print>Print estimate</button>
+        </div>
+    </form>
+
+    {% if config.termsText %}
+        <p class="hcqd-terms">{{ config.termsText }}</p>
+    {% endif %}
+</section>
