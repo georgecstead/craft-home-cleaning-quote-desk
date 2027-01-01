@@ -1,0 +1,71 @@
+/* Home Cleaning Quote Desk widget — no external requests, inherits site fonts. */
+.hcqd-widget {
+  --hcqd-ink: #0f2e3d;
+  --hcqd-accent: #14707e;
+  --hcqd-gold: #f2a03d;
+  max-width: 44rem;
+  margin: 0 auto;
+  color: inherit;
+}
+.hcqd-widget .hcqd-honest {
+  border-left: 4px solid var(--hcqd-gold);
+  padding: 0.5rem 0.75rem;
+  background: rgba(242, 160, 61, 0.12);
+}
+.hcqd-form { display: grid; gap: 0.35rem; margin: 1rem 0; }
+.hcqd-form > label,
+.hcqd-form legend { font-weight: 600; margin-top: 0.6rem; }
+.hcqd-form fieldset { border: 1px solid #d1d5db; border-radius: 0.5rem; margin-top: 0.6rem; }
+.hcqd-form input[type="date"],
+.hcqd-form input[type="number"],
+.hcqd-form input[type="text"],
+.hcqd-form select,
+.hcqd-form textarea {
+  box-sizing: border-box;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #9ca3af;
+  border-radius: 0.5rem;
+  font: inherit;
+  background: #fff;
+  color: #111827;
+}
+.hcqd-form > input,
+.hcqd-form > select,
+.hcqd-form > textarea { width: 100%; }
+.hcqd-form input:focus,
+.hcqd-form select:focus,
+.hcqd-form textarea:focus {
+  outline: 2px solid var(--hcqd-accent);
+  outline-offset: 1px;
+}
+.hcqd-check-label { display: block; padding: 0.3rem 0; cursor: pointer; }
+.hcqd-meta { display: block; font-size: 0.9em; opacity: 0.8; font-weight: 400; }
+.hcqd-extra { display: flex; justify-content: space-between; gap: 1rem; align-items: start; }
+.hcqd-qty-label input { width: 4.5rem; }
+.hcqd-backup { display: block; margin-top: 0.8rem; }
+.hcqd-errors { color: #b91c1c; white-space: pre-line; }
+.hcqd-summary { white-space: pre-line; border: 1px solid #d1d5db; border-radius: 0.5rem; padding: 0.75rem; }
+.hcqd-summary:empty { display: none; }
+.hcqd-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
+.hcqd-button {
+  display: inline-block;
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--hcqd-accent);
+  background: var(--hcqd-accent);
+  color: #fff;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.hcqd-terms { font-size: 0.9em; opacity: 0.85; }
+@media print {
+  .hcqd-actions, .hcqd-form fieldset, .hcqd-form > label, .hcqd-form > input,
+  .hcqd-form > select, .hcqd-form > textarea { display: none; }
+}
+.hcqd-warnings { color: #92400e; white-space: pre-line; }
+.hcqd-cards { display: grid; gap: 0.4rem; }
+.hcqd-card { display: block; border: 1px solid #d1d5db; border-radius: 0.5rem; padding: 0.5rem 0.75rem; cursor: pointer; }
+.hcqd-badge { font-size: 0.85em; font-weight: 700; color: var(--hcqd-accent); }
+.hcqd-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+.hcqd-row > div { flex: 1 1 10rem; display: grid; gap: 0.35rem; }
