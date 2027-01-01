@@ -1,0 +1,35 @@
+{
+  "authors": [
+    {
+      "name": "George C Stead"
+    }
+  ],
+  "autoload": {
+    "psr-4": {
+      "georgecstead\\homecleaningquotedesk\\": "src/"
+    }
+  },
+  "description": "Instant home-cleaning estimate enquiries for Craft CMS without Craft Commerce or cleaning SaaS: bedrooms/bathrooms/sqft pricing, clean-type multipliers, frequency discounts, first-visit reset price beside the recurring per-visit price, extras, pets, travel/parking, condition, lead-time/blackout/weekend rules, minimum charge and deposit/balance split, sent as a WhatsApp/email/print enquiry. No payment taken, no booking made, no visitor data stored.",
+  "extra": {
+    "changelogUrl": "https://raw.githubusercontent.com/georgecstead/craft-home-cleaning-quote-desk/main/CHANGELOG.md",
+    "class": "georgecstead\\homecleaningquotedesk\\Plugin",
+    "description": "A home cleaning quote desk for cleaning businesses on Craft CMS — no Commerce and no monthly cleaning SaaS needed. Bedrooms, bathrooms (half-baths count) and optional floor-area pricing, clean-type multipliers (regular, deep, end-of-tenancy, after-party, post-construction), frequency discounts on the home price, a first-visit reset price shown beside the recurring per-visit price, extras with quantities (oven, fridge, windows, ironing, laundry, carpet shampoo, eco products, even a client-supplies discount), pet and travel/parking fees, condition pricing, lead time, blackout dates, weekend surcharge, minimum charge, optional rounding and tax, and a deposit/balance split — sent as a WhatsApp/email/print enquiry. Estimate only: no payment taken, no booking made, no visitor data stored, no external requests.",
+    "developer": "George C Stead",
+    "documentationUrl": "https://github.com/georgecstead/craft-home-cleaning-quote-desk#readme",
+    "handle": "home-cleaning-quote-desk",
+    "name": "Home Cleaning Quote Desk"
+  },
+  "license": "proprietary",
+  "name": "georgecstead/craft-home-cleaning-quote-desk",
+  "require": {
+    "craftcms/cms": "^5.0.0",
+    "php": "^8.2"
+  },
+  "support": {
+    "docs": "https://github.com/georgecstead/craft-home-cleaning-quote-desk#readme",
+    "issues": "https://github.com/georgecstead/craft-home-cleaning-quote-desk/issues",
+    "source": "https://github.com/georgecstead/craft-home-cleaning-quote-desk"
+  },
+  "type": "craft-plugin",
+  "version": "1.0.0"
+}
